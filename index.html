@@ -1,0 +1,1714 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forex Fundamentals Tracker — Aug 10 – Dec 18, 2026</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #0c0c0e;
+        --surface: #141416;
+        --border: #222226;
+        --border2: #2a2a30;
+        --muted: #555560;
+        --dim: #888894;
+        --body: #c8c8d4;
+        --bright: #eeeef4;
+        --gold: #f0c060;
+        --green: #4db87a;
+        --green-bg: #0f2419;
+        --red: #e05c5c;
+        --red-bg: #2a1010;
+        --blue: #6b9fe0;
+        --blue-bg: #0e1a2e;
+        --amber: #d4a020;
+        --amber-bg: #251a08;
+        --pos: #4db87a;
+        --neg: #e05c5c;
+        --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+      }
+      body {
+        background: var(--bg);
+        color: var(--body);
+        font-family: var(--font);
+        font-size: 13.5px;
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      .header {
+        background: linear-gradient(180deg, #101014 0%, var(--bg) 100%);
+        border-bottom: 0.5px solid var(--border2);
+        padding: 26px 32px 20px;
+        text-align: center;
+      }
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .title {
+        font-size: clamp(17px, 3vw, 22px);
+        font-weight: 600;
+        color: var(--bright);
+        letter-spacing: -0.01em;
+      }
+      .sub {
+        margin-top: 6px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      /* overview cards */
+      .overview {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin: 18px 20px 0;
+      }
+      .ov {
+        background: var(--surface);
+        border: 0.5px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+      }
+      .ov-pair {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--bright);
+        letter-spacing: 0.03em;
+      }
+      .ov-sub {
+        font-size: 10px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .ov-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: var(--dim);
+      }
+      .ov-row span {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--body);
+        display: block;
+      }
+      .ov-chg {
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 5px;
+      }
+      .pos {
+        color: var(--pos);
+        font-weight: 600;
+      }
+      .neg {
+        color: var(--neg);
+        font-weight: 600;
+      }
+
+      /* week nav */
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 18px 20px 0;
+      }
+      .arrow {
+        flex-shrink: 0;
+        background: var(--surface);
+        border: 0.5px solid var(--border2);
+        color: var(--dim);
+        border-radius: 6px;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .arrow:hover {
+        color: var(--bright);
+        border-color: var(--muted);
+      }
+      .chips {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+      }
+      .chip {
+        flex-shrink: 0;
+        background: var(--surface);
+        border: 0.5px solid var(--border2);
+        color: var(--dim);
+        font-size: 11px;
+        padding: 5px 11px;
+        border-radius: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+        font-family: var(--font);
+      }
+      .chip:hover {
+        color: var(--bright);
+      }
+      .chip.on {
+        background: #1a2540;
+        border-color: #2c4170;
+        color: var(--blue);
+        font-weight: 600;
+      }
+
+      /* week header */
+      .wk {
+        background: var(--surface);
+        border: 0.5px solid var(--border2);
+        border-radius: 10px;
+        margin: 12px 20px 0;
+        padding: 14px 18px;
+      }
+      .wk-label {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+      .wk-theme {
+        font-size: 12.5px;
+        color: var(--body);
+        line-height: 1.6;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 10px;
+      }
+      .tag {
+        font-size: 10px;
+        font-weight: 500;
+        padding: 2px 7px;
+        border-radius: 4px;
+      }
+      .t-green {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .t-red {
+        background: var(--red-bg);
+        color: var(--red);
+      }
+      .t-blue {
+        background: var(--blue-bg);
+        color: var(--blue);
+      }
+      .t-amber {
+        background: var(--amber-bg);
+        color: var(--amber);
+      }
+
+      /* table */
+      .table-wrap {
+        margin: 12px 20px 0;
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 820px;
+      }
+      thead th {
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 0.5px solid var(--border2);
+        white-space: nowrap;
+      }
+      tbody tr {
+        border-bottom: 0.5px solid var(--border);
+        vertical-align: top;
+      }
+      tbody tr:last-child {
+        border-bottom: none;
+      }
+      tbody tr:hover {
+        background: #111114;
+      }
+      tbody td {
+        padding: 13px 14px;
+        font-size: 12.5px;
+        color: var(--dim);
+        line-height: 1.55;
+      }
+      .pn {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--bright);
+      }
+      .ps {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .num {
+        color: var(--body);
+        white-space: nowrap;
+      }
+      .drv {
+        font-size: 12px;
+        max-width: 330px;
+      }
+      .out {
+        min-width: 160px;
+        max-width: 200px;
+        font-size: 12px;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 5px;
+        margin-bottom: 5px;
+      }
+      .b-bull {
+        background: #0f2419;
+        color: var(--green);
+      }
+      .b-bear {
+        background: var(--red-bg);
+        color: var(--red);
+      }
+      .b-neutral {
+        background: #1a1a1e;
+        color: var(--dim);
+      }
+      .b-range {
+        background: var(--blue-bg);
+        color: var(--blue);
+      }
+
+      .footer {
+        padding: 16px 20px 28px;
+        font-size: 10px;
+        color: var(--muted);
+        border-top: 0.5px solid var(--border);
+        margin-top: 18px;
+        text-align: right;
+        line-height: 1.7;
+      }
+
+      @media (max-width: 700px) {
+        .header {
+          padding: 18px 14px 14px;
+        }
+        .overview {
+          grid-template-columns: repeat(2, 1fr);
+          margin-left: 10px;
+          margin-right: 10px;
+        }
+        .nav,
+        .wk,
+        .table-wrap {
+          margin-left: 10px;
+          margin-right: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="eyebrow">Weekly Fundamentals Report · One Week At A Time</div>
+      <div class="title">
+        Weekly Forex Fundamentals Tracker — Aug 10 – Dec 18, 2026
+      </div>
+      <div class="sub">
+        Sources: RTTNews · Kitco · Reuters · Trading Economics · BabyPips ·
+        FXStreet · Investing.com
+      </div>
+    </div>
+
+    <div class="overview" id="overview"></div>
+
+    <div class="nav">
+      <button class="arrow" id="prev" aria-label="Previous week">‹</button>
+      <div class="chips" id="chips"></div>
+      <button class="arrow" id="next" aria-label="Next week">›</button>
+    </div>
+
+    <div class="wk">
+      <div class="wk-label" id="wkLabel"></div>
+      <div class="wk-theme" id="wkTheme"></div>
+      <div class="tags" id="wkTags"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 105px">Pair</th>
+            <th style="width: 100px">Weekly Open</th>
+            <th style="width: 100px">Weekly Close</th>
+            <th style="width: 125px">High–Low<br />Range (Week)</th>
+            <th style="width: 85px">Weekly %<br />Change (Est)</th>
+            <th>Key Drivers &amp; Events</th>
+            <th style="width: 185px">Outlook</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      “~” = approximate or derived from reported closes · “n/a” = range not
+      published in the sources used.<br />
+      Levels approximate. For educational/research purposes only — not
+      investment advice.
+    </div>
+
+    <script>
+      /* r = [pair, sub, open, close, range, chg, dir, drivers, badgeType, badgeText, outlook] */
+      const WEEKS = [
+        {
+          k: "Aug 10–14",
+          theme:
+            "Hormuz standoff kept oil firm. In-line CPI (3.4%), softer PPI and a −0.6% retail-sales miss cooled Fed hike bets.",
+          tags: [
+            ["red", "Hormuz standoff"],
+            ["green", "CPI 3.4% in line"],
+            ["green", "Retail sales −0.6%"],
+            ["amber", "Hike odds fading"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "99.54",
+              "99.67",
+              "99.47 – 100.08",
+              "+0.13%",
+              "pos",
+              "Touched 100.08 Thu, then slipped Fri after the retail-sales miss.",
+              "range",
+              "Capped Under 100",
+              "Support 99.47. FOMC minutes next week.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3492",
+              "1.3535",
+              "1.3473 – 1.3563",
+              "+0.32%",
+              "pos",
+              "Lifted Friday as the dollar sold off on weak US spending data.",
+              "bull",
+              "Mildly Bullish",
+              "Needs a break of 1.3563.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "157.81",
+              "159.32",
+              "157.66 – 159.57",
+              "+0.96%",
+              "pos",
+              "Yen gave back its intervention gains despite talk of faster BoJ hikes.",
+              "neutral",
+              "Near 160 Line",
+              "160 is the intervention zone.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~4,350",
+              "~4,391",
+              "n/a",
+              "~+1.2%",
+              "pos",
+              "Closed higher as weak retail sales cut hike odds; China central-bank buying.",
+              "bull",
+              "Bullish",
+              "Eyes $4,500. Fed minutes next.",
+            ],
+          ],
+        },
+
+        {
+          k: "Aug 17–21",
+          theme:
+            "Fiscal scare: US debt crossed $40tn, long yields spiked, and a surprise Treasury buyback only briefly steadied bonds.",
+          tags: [
+            ["red", "US debt >$40tn"],
+            ["red", "Long-bond spike"],
+            ["amber", "Treasury buyback"],
+            ["green", "Japan CPI 1.9%"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "99.67",
+              "98.80",
+              "98.56 – 99.69",
+              "−0.87%",
+              "neg",
+              "Fell to a 3-month low on bond-market chaos and debt worries.",
+              "bear",
+              "Soft",
+              "Below 98.56 opens 98. Warsh speaks next week.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3535",
+              "1.3634",
+              "1.3518 – 1.3677",
+              "+0.73%",
+              "pos",
+              "Rallied on broad dollar weakness.",
+              "bull",
+              "Bullish",
+              "Resistance 1.3677.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "159.32",
+              "158.95",
+              "158.02 – 159.79",
+              "−0.23%",
+              "neg",
+              "Japan July CPI rose to 1.9%, but the yen barely moved.",
+              "neutral",
+              "Pinned ~159",
+              "Range 158.0–159.8.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~4,391",
+              "~4,605",
+              "high 4,632",
+              "~+4.9%",
+              "pos",
+              "Broke through $4,500–4,600 on fiscal fear and lower hike odds.",
+              "bull",
+              "Breakout",
+              "Hold above $4,600. Warsh and PCE next.",
+            ],
+          ],
+        },
+
+        {
+          k: "Aug 24–28",
+          theme:
+            "Warsh's hawkish Jackson Hole debut flipped the dollar; September hike odds jumped from 41% to 57%.",
+          tags: [
+            ["red", "Warsh: “work to do”"],
+            ["amber", "Sep hike odds 57%"],
+            ["red", "US–Canada trade talks collapsed"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "98.80",
+              "99.70",
+              "98.86 – 99.73",
+              "+0.91%",
+              "pos",
+              "Best week in 10 weeks; Friday jump after Warsh's speech.",
+              "bull",
+              "Rebound",
+              "Two-week high 99.73. NFP next week.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3634",
+              "1.3535",
+              "1.3526 – 1.3660",
+              "−0.73%",
+              "neg",
+              "Gave back the prior week's gains as hike bets rose.",
+              "neutral",
+              "Giving Back",
+              "Support 1.3526.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "158.95",
+              "160.07",
+              "n/a",
+              "+0.70%",
+              "pos",
+              "Yen slid back to 160 as US yields rose after Warsh.",
+              "neutral",
+              "At 160 Line",
+              "Intervention risk at 160+.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~4,605",
+              "4,455",
+              "low 4,445",
+              "~−3.3%",
+              "neg",
+              "Sold off from $4,600 on the hawkish repricing; closed at the week's low.",
+              "neutral",
+              "Pulled Back",
+              "Needs $4,500 to turn up.",
+            ],
+          ],
+        },
+
+        {
+          k: "Aug 31–Sep 4",
+          theme:
+            "Waller's dovish tone trimmed hike odds, a strong August payroll (+162k vs 56k) revived them, and the yen surged on BoJ hike bets.",
+          tags: [
+            ["green", "Waller dovish"],
+            ["red", "NFP +162k vs 56k"],
+            ["green", "BoJ hike bets"],
+            ["blue", "Eurozone inflation 3.3%"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "99.70",
+              "99.18",
+              "98.83 – 99.72",
+              "−0.52%",
+              "neg",
+              "Fell on Waller's dovish comments; strong NFP limited the slide.",
+              "neutral",
+              "Range",
+              "98.83–99.72. Fed Sep 16 is the pivot.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3535",
+              "1.3523",
+              "1.3473 – 1.3567",
+              "−0.09%",
+              "neg",
+              "Sideways; dollar softness offset by solid payrolls.",
+              "neutral",
+              "Neutral",
+              "Support 1.3473.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "160.07",
+              "156.25",
+              "155.29 – 160.40",
+              "−2.39%",
+              "neg",
+              "Yen's strongest week in over a month on BoJ hike bets and carry unwinds.",
+              "bear",
+              "Yen Strength",
+              "BoJ Sep 17–18 next. Low 155.29.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "4,455",
+              "~4,432",
+              "n/a",
+              "~−0.5%",
+              "neg",
+              "Whipsawed; post-NFP selloff stalled under $4,500.",
+              "neutral",
+              "Choppy",
+              "$4,500 caps. CPI next.",
+            ],
+          ],
+        },
+
+        {
+          k: "Sep 7–11",
+          theme:
+            "Yen hit 7-month highs on BoJ hike bets; oil rallied on Mideast escalation; hot PPI lifted Fed-hike odds into the FOMC.",
+          tags: [
+            ["green", "Yen ~153.4 (7-mo high)"],
+            ["red", "Oil up on escalation"],
+            ["red", "Hot PPI"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "99.18",
+              "~99.0",
+              "n/a",
+              "~−0.2%",
+              "neg",
+              "Dipped near 98.8 midweek, steadied Friday on hot PPI.",
+              "neutral",
+              "Steady",
+              "FOMC Sep 16 next.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3523",
+              "~1.3556",
+              "n/a",
+              "~+0.2%",
+              "pos",
+              "Held the 1.35–1.36 area ahead of UK GDP and the BoE.",
+              "neutral",
+              "Range",
+              "BoE Sep 17 next.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "156.25",
+              "~154",
+              "n/a",
+              "~−1.4%",
+              "neg",
+              "Hit ~153.4 Thu, then rebounded past 154 Friday.",
+              "bear",
+              "Yen Rally Stalling",
+              "Fed and BoJ both on deck.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~4,432",
+              "~4,355",
+              "n/a",
+              "~−1.7%",
+              "neg",
+              "Fell and failed to reclaim $4,400 despite the oil rally.",
+              "neutral",
+              "Soft",
+              "Fed is the pivot.",
+            ],
+          ],
+        },
+
+        {
+          k: "Sep 14–18",
+          theme:
+            "Fed hiked 25bp to 3.75–4.00% (first hike in 3 years); dots show 16 of 18 see more. BoJ hiked too, but the yen still sold.",
+          tags: [
+            ["red", "Fed hike → 3.75–4.00%"],
+            ["red", "Dots: 16/18 see more"],
+            ["blue", "BoJ hike (31-yr high)"],
+            ["blue", "BoE hold, hike warning"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "~99.0",
+              "100.22",
+              "high ~100.4",
+              "~+1.2%",
+              "pos",
+              "Back above 100 for the first time since July after the hike.",
+              "bull",
+              "Bullish",
+              "100 now support. Oil and PCE next.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "~1.3556",
+              "1.3395",
+              "n/a",
+              "~−1.2%",
+              "neg",
+              "BoE held but warned of hikes if the Mideast conflict drags; USD won.",
+              "bear",
+              "Weaker",
+              "Heavy below 1.34.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "~154",
+              "156.89",
+              "n/a",
+              "~+1.9%",
+              "pos",
+              "BoJ hiked, but guidance was read as not hawkish enough.",
+              "neutral",
+              "Rebounding",
+              "157–159 is the next band.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~4,355",
+              "~4,377",
+              "n/a",
+              "~+0.5%",
+              "pos",
+              "Held up after the hike; first weekly gain in four weeks.",
+              "neutral",
+              "Stabilising",
+              "$4,400 resistance.",
+            ],
+          ],
+        },
+
+        {
+          k: "Sep 21–25",
+          theme:
+            "Oil spike and firm US data fuelled a long-bond selloff (30-yr 5.50%) and renewed Fed hike fears.",
+          tags: [
+            ["red", "30-yr yield 5.50%"],
+            ["red", "Oil spike"],
+            ["amber", "Yen: Trump concern reports"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "100.22",
+              "100.97",
+              "n/a",
+              "+0.75%",
+              "pos",
+              "Rose on higher yields and oil; Friday's yen rebound capped it.",
+              "bull",
+              "Bullish",
+              "101 next.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3395",
+              "1.3253",
+              "1.3203 – 1.3403",
+              "−1.06%",
+              "neg",
+              "Fell over 1% on renewed Fed hike expectations.",
+              "bear",
+              "Bearish",
+              "Support 1.3203.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "156.89",
+              "157.28",
+              "156.57 – 159.05",
+              "+0.25%",
+              "pos",
+              "Spiked to 159 Thu; reversed Friday on US–Japan yen-stance comments.",
+              "neutral",
+              "Volatile",
+              "Intervention-talk risk.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~4,377",
+              "~4,278",
+              "low 4,245",
+              "~−2.3%",
+              "neg",
+              "Broke below $4,300 as yields surged.",
+              "bear",
+              "Weak",
+              "Support 4,245.",
+            ],
+          ],
+        },
+
+        {
+          k: "Sep 28–Oct 2",
+          theme:
+            "Long yields at multi-decade highs; softer PCE and weak jobs failed to dent the dollar; RBA hiked to 4.6%.",
+          tags: [
+            ["red", "Multi-decade yields"],
+            ["green", "PCE softer"],
+            ["blue", "RBA hike → 4.6%"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "100.97",
+              "101.93",
+              "n/a",
+              "+0.95%",
+              "pos",
+              "Yields drove it higher despite soft data; euro down a 4th straight week.",
+              "bull",
+              "Bullish",
+              "Trend up. 102 in view.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3253",
+              "1.3243",
+              "1.3180 – 1.3313",
+              "−0.08%",
+              "neg",
+              "Flat; BoE hike talk offset dollar strength.",
+              "neutral",
+              "Flat",
+              "Support 1.3180.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "157.28",
+              "157.86",
+              "156.37 – 158.46",
+              "+0.37%",
+              "pos",
+              "Drifted higher; Tankan came in weaker than expected.",
+              "neutral",
+              "Range",
+              "158.5 caps.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~4,278",
+              "4,143",
+              "4,111 – 4,281",
+              "−3.2%",
+              "neg",
+              "Monday −4%; slid on yields and a firm dollar.",
+              "bear",
+              "Pressured",
+              "Support $4,100.",
+            ],
+          ],
+        },
+
+        {
+          k: "Oct 5–9",
+          theme:
+            "Hawkish Fed minutes (the Sep hike was driven by a worse inflation outlook) and Mideast war risk kept the dollar bid.",
+          tags: [
+            ["red", "FOMC minutes hawkish"],
+            ["red", "Mideast war risk"],
+            ["blue", "BoE hawkish remarks"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "101.93",
+              "102.21",
+              "n/a",
+              "+0.27%",
+              "pos",
+              "Extended gains on the hawkish minutes.",
+              "bull",
+              "Bullish",
+              "Trend up. US CPI next.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3243",
+              "1.3235",
+              "1.3183 – 1.3287",
+              "−0.06%",
+              "neg",
+              "Hawkish BoE remarks capped losses.",
+              "neutral",
+              "Flat",
+              "Range 1.3183–1.3287.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "157.86",
+              "158.34",
+              "157.43 – 158.51",
+              "+0.30%",
+              "pos",
+              "Yen softer after the BoJ governor sounded less hawkish than hoped.",
+              "neutral",
+              "Weaker Yen",
+              "158.5 caps.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "4,143",
+              "4,194",
+              "4,066 – 4,208",
+              "+1.2%",
+              "pos",
+              "Late-week rally from the $4,066 low.",
+              "neutral",
+              "Bounce",
+              "$4,200 ceiling.",
+            ],
+          ],
+        },
+
+        {
+          k: "Oct 12–16",
+          theme: "US CPI and retail-sales week; gold failed at $4,200 again.",
+          tags: [
+            ["amber", "US CPI & retail sales"],
+            ["amber", "Gold $4,200 ceiling"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "102.21",
+              "101.84",
+              "n/a",
+              "−0.36%",
+              "neg",
+              "Eased from the prior week's high.",
+              "neutral",
+              "Slightly Softer",
+              "FOMC Oct 28 next.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3235",
+              "1.3329",
+              "n/a",
+              "+0.71%",
+              "pos",
+              "Sterling rose on a softer dollar.",
+              "bull",
+              "Firmer",
+              "1.34 next.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "158.34",
+              "158.01",
+              "n/a",
+              "−0.21%",
+              "neg",
+              "Little changed near 158.",
+              "neutral",
+              "Range",
+              "Intervention line ~160.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "4,194",
+              "4,166",
+              "4,073 – 4,217",
+              "−0.7%",
+              "neg",
+              "Dipped below $4,100 midweek on hike bets; capped at $4,200.",
+              "neutral",
+              "Range",
+              "4,073–4,217.",
+            ],
+          ],
+        },
+
+        {
+          k: "Oct 19–23",
+          theme:
+            "AI jitters (tech selloff), Iran strike reports and Saudi attacks; a Fed pause was priced.",
+          tags: [
+            ["red", "Tech/AI selloff"],
+            ["red", "Iran strike reports"],
+            ["amber", "Fed pause expected"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "101.84",
+              "101.81",
+              "n/a",
+              "−0.03%",
+              "neg",
+              "Flat: haven bid offset by pause expectations.",
+              "neutral",
+              "Flat",
+              "Fed Oct 28 pause.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3329",
+              "1.3373",
+              "1.3298 – 1.3421",
+              "+0.33%",
+              "pos",
+              "Edged up on hawkish BoE speak.",
+              "neutral",
+              "Steady",
+              "1.3421 resistance.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "158.01",
+              "156.87",
+              "n/a",
+              "−0.72%",
+              "neg",
+              "Yen led the majors on risk-off.",
+              "neutral",
+              "Yen Bid",
+              "BoJ Oct 30.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "4,166",
+              "~3,996",
+              "3,976 – 4,191",
+              "~−4.1%",
+              "neg",
+              "Fell below $4,000 in a cash-raising scramble despite lower yields.",
+              "bear",
+              "Pressured",
+              "Support 3,976.",
+            ],
+          ],
+        },
+
+        {
+          k: "Oct 26–30",
+          theme:
+            "Central-bank pause week: the Fed (Oct 28), ECB and BoJ (Oct 30) all held; GDP was weak.",
+          tags: [
+            ["blue", "Fed hold Oct 28"],
+            ["blue", "ECB hold"],
+            ["blue", "BoJ hold Oct 30"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "101.81",
+              "101.88",
+              "n/a",
+              "+0.07%",
+              "pos",
+              "Mildly firmer; the Fed pause limited gains.",
+              "neutral",
+              "Range",
+              "BoE and NFP next.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3373",
+              "1.3392",
+              "1.3271 – 1.3436",
+              "+0.14%",
+              "pos",
+              "Flat ahead of the BoE (Nov 5).",
+              "neutral",
+              "Neutral",
+              "BoE hike expected.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "156.87",
+              "157.55",
+              "n/a",
+              "+0.43%",
+              "pos",
+              "BoJ held as expected; yen eased.",
+              "neutral",
+              "Weaker Yen",
+              "158 resistance.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~3,996",
+              "~3,882",
+              "~3,870 – 4,030",
+              "~−2.9%",
+              "neg",
+              "Hit a 1-year low of $3,869.85 on Friday.",
+              "bear",
+              "1-Year Lows",
+              "3,870 is key.",
+            ],
+          ],
+        },
+
+        {
+          k: "Nov 2–6",
+          theme:
+            "Democrats swept the Nov 3 midterms: dollar and yields dipped, then NFP +165k revived December hike bets (~80%).",
+          tags: [
+            ["green", "Dems sweep midterms"],
+            ["red", "NFP +165k"],
+            ["amber", "Dec hike ~80%"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "101.88",
+              "102.30",
+              "n/a",
+              "+0.41%",
+              "pos",
+              "Dipped on the election, rebounded Friday on payrolls.",
+              "bull",
+              "Firm",
+              "CPI Nov 10 next.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3392",
+              "1.3350",
+              "n/a",
+              "−0.31%",
+              "neg",
+              "BoE decision midweek; Friday's USD rebound erased gains.",
+              "neutral",
+              "Neutral",
+              "Support 1.3350.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "157.55",
+              "158.48",
+              "n/a",
+              "+0.59%",
+              "pos",
+              "Dollar rebounded on the strong NFP.",
+              "neutral",
+              "Firm USD",
+              "158.5 then 160.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~3,882",
+              "~4,071",
+              "~3,875 – 4,147",
+              "~+5.0%",
+              "pos",
+              "Best week since August on the post-election rally; trimmed by NFP.",
+              "bull",
+              "Rebound",
+              "4,147 resistance.",
+            ],
+          ],
+        },
+
+        {
+          k: "Nov 9–13",
+          theme:
+            "Hot CPI (Nov 10): Waller floated a 50bp December hike, Logan eyed two more; a December hike was ~90% priced.",
+          tags: [
+            ["red", "Hot CPI"],
+            ["red", "Waller: 50bp possible"],
+            ["red", "Dec hike ~90%"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "102.30",
+              "103.41",
+              "n/a",
+              "+1.09%",
+              "pos",
+              "Biggest weekly jump in months as hike bets surged.",
+              "bull",
+              "Strong",
+              "Trend up. Fed minutes next.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3350",
+              "1.3217",
+              "1.3203 – 1.3461",
+              "−1.00%",
+              "neg",
+              "Dropped 1% on Fed repricing; a UK GDP beat didn't help.",
+              "bear",
+              "Bearish",
+              "Support 1.3203.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "158.48",
+              "159.69",
+              "n/a",
+              "+0.76%",
+              "pos",
+              "Dollar surge pushed the pair toward 160.",
+              "neutral",
+              "Near 160",
+              "Intervention risk.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~4,071",
+              "~3,869",
+              "low 3,852",
+              "~−5.0%",
+              "neg",
+              "Slid below $3,900 as hike odds jumped.",
+              "bear",
+              "Weak",
+              "Low 3,852.",
+            ],
+          ],
+        },
+
+        {
+          k: "Nov 16–20",
+          theme:
+            "Oct FOMC minutes: almost all officials see more hikes. An AI selloff fed haven demand and the dollar hit a 19-month high.",
+          tags: [
+            ["red", "Minutes: more hikes"],
+            ["red", "AI selloff"],
+            ["red", "Gold −9% intraday"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "103.41",
+              "~103.9",
+              "n/a",
+              "~+0.5%",
+              "pos",
+              "Four straight weekly gains; stalled just under 104.",
+              "bull",
+              "Strong",
+              "104 is resistance.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3217",
+              "~1.309",
+              "n/a",
+              "~−1.0%",
+              "neg",
+              "Near a 1-year low as UK retail sales unexpectedly fell.",
+              "bear",
+              "Weak",
+              "Watch 1.30.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "159.69",
+              "~159",
+              "n/a",
+              "~−0.4%",
+              "neg",
+              "Slightly firmer yen as US yields eased midweek.",
+              "neutral",
+              "Capped",
+              "160 line.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~3,869",
+              "~3,555",
+              "3,515 – 3,901",
+              "~−8.1%",
+              "neg",
+              "Worst week in 8 months: hawkish Fed repricing and forced selling.",
+              "bear",
+              "Heavy",
+              "Low 3,515.",
+            ],
+          ],
+        },
+
+        {
+          k: "Nov 23–27",
+          theme:
+            "Thanksgiving lull: the dollar rally paused and gold rebounded above $3,600 on bargain-hunting.",
+          tags: [
+            ["amber", "Holiday lull"],
+            ["green", "Gold bargain-hunting"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "~103.9",
+              "104.01",
+              "n/a",
+              "~+0.1%",
+              "pos",
+              "Rally paused; the strong-US / hawkish-Fed drivers remain intact.",
+              "neutral",
+              "Pausing",
+              "104 is resistance.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "~1.309",
+              "1.3099",
+              "n/a",
+              "~+0.1%",
+              "pos",
+              "Flat near 1-year lows.",
+              "neutral",
+              "Pinned",
+              "1.31 pivot.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "~159",
+              "159.56",
+              "n/a",
+              "~+0.4%",
+              "pos",
+              "Rangebound near 159–160.",
+              "neutral",
+              "Range",
+              "160 line.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~3,555",
+              "~3,650",
+              "n/a",
+              "~+2.7%",
+              "pos",
+              "Reclaimed $3,600 on bargain-hunting.",
+              "neutral",
+              "Bounce",
+              "NFP next.",
+            ],
+          ],
+        },
+
+        {
+          k: "Nov 30–Dec 4",
+          theme:
+            "Mixed US data: Nov NFP −6k, but claims hit multi-decade lows and ISM services a 9-month high. The dollar reached a 20-month high.",
+          tags: [
+            ["amber", "NFP −6k"],
+            ["red", "Claims multi-decade low"],
+            ["red", "DXY 20-month high"],
+            ["blue", "BoJ Dec hike signalled"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "104.01",
+              "104.90",
+              "103.94 – 105.31",
+              "+0.86%",
+              "pos",
+              "Hit a 20-month high Friday despite soft payrolls.",
+              "bull",
+              "Strong",
+              "105.31 is the high.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.3099",
+              "1.2987",
+              "1.2917 – 1.3110",
+              "−0.85%",
+              "neg",
+              "Slid to fresh 1-year lows.",
+              "bear",
+              "Bearish",
+              "Low 1.2917.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "159.56",
+              "160.70",
+              "n/a",
+              "+0.71%",
+              "pos",
+              "Pushed above 160 on dollar strength.",
+              "neutral",
+              "Above 160",
+              "Intervention risk. BoJ Dec 18.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~3,650",
+              "~3,790",
+              "n/a",
+              "~+3.8%",
+              "pos",
+              "Rebounded as soft jobs eased hike bets.",
+              "bull",
+              "Rebound",
+              "3,800 test.",
+            ],
+          ],
+        },
+
+        {
+          k: "Dec 7–11",
+          theme:
+            "Fed hiked to 4.00–4.25% (Dec 9) and signalled more in 2027; Nov CPI −0.1% m/m; an equity selloff drove haven bids. Dollar: 7th straight weekly gain.",
+          tags: [
+            ["red", "Fed hike → 4.00–4.25%"],
+            ["red", "More hikes in 2027"],
+            ["amber", "Nov CPI −0.1% m/m"],
+            ["blue", "ECB / BoE / BoJ meet next week"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "104.90",
+              "~105.3",
+              "21-mo high Thu",
+              "~+0.4%",
+              "pos",
+              "Longest weekly win streak since early 2024; haven bid on Thursday's equity selloff.",
+              "bull",
+              "Strong",
+              "Next: ECB, BoE, BoJ.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "1.2987",
+              "~1.2906",
+              "n/a",
+              "~−0.6%",
+              "neg",
+              "Fell 1.1% Thursday; BoE call (Dec 17) is split.",
+              "bear",
+              "Weak",
+              "Below 1.2950. Support 1.2846.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "160.70",
+              "~161.5",
+              "n/a",
+              "~+0.5%",
+              "pos",
+              "Hovering near 161.5 with intervention risk; reports BoJ will hike.",
+              "neutral",
+              "Intervention Risk",
+              "BoJ Fri: hike to 1.50% expected.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~3,790",
+              "~3,725",
+              "3,641 – 3,854",
+              "~−1.7%",
+              "neg",
+              "Hit 3,854 Wed, fell ~3% Thu after the Fed, bounced from 3,641.",
+              "bear",
+              "Choppy",
+              "Needs $3,741, then 3,800.",
+            ],
+          ],
+        },
+
+        {
+          k: "Dec 14–18",
+          theme:
+            "Central-bank week: ECB hiked to 2.75%, BoJ hiked to 1.50% (7–2), but the BoE surprised with a 5–4 hold at 4.00%. The dollar rose for an 8th straight week.",
+          tags: [
+            ["blue", "ECB hike → 2.75%"],
+            ["blue", "BoJ hike → 1.50% (31-yr high)"],
+            ["red", "BoE 5–4 hold (hike was ~75% priced)"],
+            ["red", "DXY 8th weekly gain"],
+          ],
+          r: [
+            [
+              "DXY",
+              "U.S. Dollar Index",
+              "~105.3",
+              "~106.3",
+              "high >106",
+              "~+0.9%",
+              "pos",
+              "Topped 106 Wed, its highest since March 2025; hawkish Fed outlook outweighed the ECB and BoJ hikes.",
+              "bull",
+              "Strong",
+              "PCE Wed. Overbought, but trend up.",
+            ],
+            [
+              "GBP/USD",
+              "Cable",
+              "~1.292",
+              "~1.279",
+              "low 1.2714",
+              "~−1.0%",
+              "neg",
+              "Plunged to 1.2714 (lowest since April 2025) after the BoE hold, then recovered to ~1.28; third straight weekly fall.",
+              "bear",
+              "Weak",
+              "Resistance 1.2815. Support 1.2700.",
+            ],
+            [
+              "USD/JPY",
+              "Ninja",
+              "~161.4",
+              "~161.7",
+              "160.78 – ~162.0",
+              "~+0.2%",
+              "pos",
+              "Touched 162 Wed; dipped to 160.78 during Ueda's presser, then bought back as he gave no timing for the next hike.",
+              "neutral",
+              "Hike Priced In",
+              "162 caps; intervention risk.",
+            ],
+            [
+              "XAU/USD",
+              "Gold",
+              "~3,725",
+              "~3,652",
+              "low 3,614",
+              "~−2.0%",
+              "neg",
+              "Failed to hold $3,700; second straight weekly loss on a strong dollar and hawkish Fed outlook.",
+              "bear",
+              "Heavy",
+              "Support 3,614. Short holiday weeks ahead.",
+            ],
+          ],
+        },
+      ];
+
+      /* overview: start (Aug 7 close) → end (Dec 18) */
+      const OV = [
+        ["DXY", "U.S. Dollar Index", "99.54", "~106.3", "~+6.8%", "pos"],
+        ["GBP/USD", "Cable", "1.3492", "~1.279", "~−5.2%", "neg"],
+        ["USD/JPY", "Ninja", "157.81", "~161.7", "~+2.5%", "pos"],
+        ["XAU/USD", "Gold", "~4,350", "~3,652", "~−16%", "neg"],
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      $("overview").innerHTML = OV.map(
+        (o) => `
+  <div class="ov"><div class="ov-pair">${o[0]}</div><div class="ov-sub">${o[1]}</div>
+  <div class="ov-row"><div>Aug 7<span>${o[2]}</span></div><div style="text-align:right">Dec 18<span>${o[3]}</span></div></div>
+  <div class="ov-chg ${o[5]}">${o[4]}</div></div>`,
+      ).join("");
+
+      let cur = WEEKS.length - 1;
+
+      function render() {
+        const w = WEEKS[cur];
+        $("wkLabel").textContent = "Week of " + w.k + ", 2026";
+        $("wkTheme").textContent = w.theme;
+        $("wkTags").innerHTML = w.tags
+          .map((t) => `<span class="tag t-${t[0]}">${t[1]}</span>`)
+          .join("");
+        $("rows").innerHTML = w.r
+          .map(
+            (r) => `
+    <tr>
+      <td><div class="pn">${r[0]}</div><div class="ps">${r[1]}</div></td>
+      <td class="num">${r[2]}</td>
+      <td class="num">${r[3]}</td>
+      <td class="num">${r[4]}</td>
+      <td><span class="${r[6]}">${r[5]}</span></td>
+      <td class="drv">${r[7]}</td>
+      <td class="out"><div class="badge b-${r[8]}">${r[9]}</div><div>${r[10]}</div></td>
+    </tr>`,
+          )
+          .join("");
+        document
+          .querySelectorAll(".chip")
+          .forEach((c, i) => c.classList.toggle("on", i === cur));
+        const on = document.querySelector(".chip.on");
+        if (on)
+          on.scrollIntoView({
+            inline: "center",
+            block: "nearest",
+            behavior: "smooth",
+          });
+      }
+
+      $("chips").innerHTML = WEEKS.map(
+        (w, i) => `<button class="chip" data-i="${i}">${w.k}</button>`,
+      ).join("");
+      $("chips").addEventListener("click", (e) => {
+        const b = e.target.closest(".chip");
+        if (b) {
+          cur = +b.dataset.i;
+          render();
+        }
+      });
+      $("prev").onclick = () => {
+        if (cur > 0) {
+          cur--;
+          render();
+        }
+      };
+      $("next").onclick = () => {
+        if (cur < WEEKS.length - 1) {
+          cur++;
+          render();
+        }
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft" && cur > 0) {
+          cur--;
+          render();
+        }
+        if (e.key === "ArrowRight" && cur < WEEKS.length - 1) {
+          cur++;
+          render();
+        }
+      });
+      render();
+    </script>
+  </body>
+</html>
